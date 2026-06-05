@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "../App.css";
+import { MdFormatListBulletedAdd } from "react-icons/md";
+
 
 const AddTask = ({ onNewItems }) => {
   const [InputData, setInputData] = useState({
@@ -56,9 +58,9 @@ const AddTask = ({ onNewItems }) => {
           <button
             type="button"
             onClick={handleClick}
-            className="btn btn-primary"
+            className="btn btn-success pt-2 pb-2"
           >
-            Add Task
+        <MdFormatListBulletedAdd  style={{width:"22px",height:"22px"}} />
           </button>
         </div>
       </div>
