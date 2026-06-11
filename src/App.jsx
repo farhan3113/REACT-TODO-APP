@@ -5,31 +5,33 @@ import AddTask from "./Components/AddTask";
 import TaskList from "./Components/TaskList";
 import { useState } from "react";
 import ErrorMessage from "./Components/ErrorMessage";
+import RecoverList from "./Components/RecoverList";
 
 // import TaskManager from "./Components/Taskmanager";
 
 function App() {
-  const [TaskValue, setTaskValue] = useState([]);
+ const [TaskValue, setTaskValue] = useState([]);
+const [RecoverItem, setRecoverItem] = useState([]);
 
-  const onNewItems = (dataItem) => {
-    // console.log("d",dataItem);
+const onNewItems = (dataItem) => {
+  setTaskValue((prev) => [...prev, dataItem]);
+};
 
-    const newTask = [...TaskValue, dataItem];
+const handleDelete = (deleteData) => {
+  setRecoverItem((prev) => [...prev, deleteData]);
 
-    setTaskValue(newTask);
-    console.log(TaskValue);
+  setTaskValue((prev) =>
+    prev.filter((item) => item !== deleteData)
+  );
+};
 
-    console.log("mydata", dataItem);
-  };
-  const handleDelete = (deleteData) => {
-    console.log("delete", deleteData);
+const handleRe = (Eitem) => {
+  setTaskValue((prev) => [...prev, Eitem]);
 
-    let newArrayItems = TaskValue.filter((items) => {
-      return items !== deleteData;
-    });
-    setTaskValue(newArrayItems);
-  };
-
+  setRecoverItem((prev) =>
+    prev.filter((item) => item !== Eitem)
+  );
+};
   return (
     <>
       <div className="Container mx-5 mt-5 ">
@@ -39,6 +41,7 @@ function App() {
         <div className="Itemlist">
           <TaskList handleDelete={handleDelete} TaskValue={TaskValue} />
         </div>
+        <RecoverList handleRe={handleRe} RecoverItem={RecoverItem} ></RecoverList>
       </div>
 
       {/* <h1>TODO APP</h1>
